@@ -668,3 +668,127 @@ body>main>section.hero-grid>div{width:var(--bb-content);max-width:var(--bb-conta
     width:var(--bb-content)!important;
   }
 }
+
+
+/* =========================================================
+   BB DEV — MOBILE UX / SPACING HARDENING
+   One rhythm, one rail, no horizontal overflow.
+   ========================================================= */
+:root{
+  --bb-section-y:clamp(56px,7vw,88px);
+  --bb-card-gap:18px;
+  --bb-mobile-section-y:48px;
+}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{margin:0}
+img,svg,video,canvas{max-width:100%}
+button,a,input,select,textarea{touch-action:manipulation}
+button,.button,.bb-tool,.bb-signup,.bb-login,.mobile-toggle,
+.bb-category-bar nav a,.studio-mobile-nav a{min-height:44px}
+
+/* Keep every non-home page on the same vertical rhythm. */
+main.page-main > .section,
+main.article-main > .section,
+main.checkout-main > .section{padding-block:var(--bb-section-y)}
+main.page-main > .inline-cta,
+main.article-main > .inline-cta{margin-block:8px var(--bb-section-y)}
+
+/* Homepage uses utility classes, so normalize its section rhythm here. */
+main#main > .home-section:not(.home-hero-grid){padding-block:var(--bb-section-y)!important}
+main#main > section.border-b.bg-white{padding-block:0!important}
+main#main > .home-section.home-hero-grid{padding-block:0!important}
+.home-section .home-container{box-sizing:border-box}
+
+/* Mobile navigation: full-width sheet inside the sticky header. */
+body.nav-open{overflow:hidden}
+.site-header{isolation:isolate}
+.studio-mobile-nav{
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  padding:0 max(var(--bb-gutter),16px) 18px;
+  max-height:calc(100svh - 60px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.mobile-nav-head{
+  position:sticky;top:0;z-index:2;
+  background:#fff;
+}
+.mobile-nav-section{gap:0}
+.studio-mobile-nav a{
+  border-radius:9px;
+  padding-inline:8px;
+}
+.studio-mobile-nav a:active{background:#f4f4f5}
+.mobile-nav-main{border-top:0}
+.mobile-nav-section .mobile-nav-label{margin-top:4px}
+.mobile-nav-section .mobile-start{
+  margin-top:10px;
+  min-height:48px;
+}
+.mobile-nav-section .mobile-nav-link-accent{background:#f4f4f5}
+.header-popover{
+  position:absolute;
+  right:max(var(--bb-gutter),16px);
+  top:calc(100% + 8px);
+  z-index:1200;
+  width:min(360px,calc(100vw - 32px));
+  padding:14px;
+  border:1px solid var(--bb-line);
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 18px 50px rgba(0,0,0,.12);
+}
+.header-popover[hidden]{display:none!important}
+.header-popover>div:first-child{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding-bottom:10px;border-bottom:1px solid #eee;
+  font-size:12px;
+}
+.header-popover>div:first-child a{font-size:11px;font-weight:800;color:var(--bb-accent)}
+.recent-list{display:grid;gap:4px;margin-top:8px}
+.recent-list a{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 6px;border-radius:8px;color:var(--bb-ink);
+}
+.recent-list a:hover{background:#f7f7f5}
+.recent-list a small{color:#a1a1aa;font-size:9px}
+.recent-list p{margin:10px 6px;color:#71717a;font-size:11px}
+
+/* Prevent long controls/cards from forcing the viewport wider. */
+.section-head,.section-head>div,.article-card,.product-card,.package-card,
+.category-card,.portfolio-card,.inline-cta,.form-card,.checkout-panel,
+.checkout-summary{min-width:0}
+.article-card img,.product-card img,.portfolio-card img{display:block;width:100%;height:auto}
+
+@media(max-width:900px){
+  .bb-primary-inner{padding-inline:var(--bb-gutter)}
+  .site-header .brand{max-width:calc(100% - 56px)}
+  .site-header .brand>span:last-child{overflow:hidden;text-overflow:ellipsis}
+  main#main > .home-section:not(.home-hero-grid){padding-block:var(--bb-mobile-section-y)!important}
+  main.page-main > .section,
+  main.article-main > .section{padding-block:var(--bb-mobile-section-y)}
+  .section-head{margin-bottom:24px}
+  .section-head h2,.insight-layout h2{max-width:100%}
+}
+@media(max-width:680px){
+  .bb-primary-inner{min-height:60px}
+  .site-header .brand{font-size:11px}
+  .brand-mark{width:36px;height:36px}
+  .bb-page-hero{padding-block:28px 34px}
+  main#main > .home-section:not(.home-hero-grid){padding-block:var(--bb-mobile-section-y)!important}
+  .home-section .home-container{padding-inline:var(--bb-gutter)!important}
+  .section-head{gap:12px}
+  .section-head p{font-size:13px;line-height:1.7}
+  .category-card,.product-card,.package-card,.portfolio-card,.demo-card{padding:20px}
+  .product-art{height:210px}
+  .inline-cta{margin-inline:0}
+  .header-popover{position:fixed;left:16px;right:16px;top:68px;width:auto}
+}
+@media(max-width:390px){
+  .bb-gutter{--bb-gutter:16px}
+  .studio-mobile-nav{padding-inline:16px}
+  .bb-page-hero{padding-block:24px 30px}
+}
