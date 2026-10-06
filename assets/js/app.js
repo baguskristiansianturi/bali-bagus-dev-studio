@@ -667,28 +667,63 @@ function setupCollection(){
  renderCollection();
 }
 function header(){
- const h=document.querySelector(".site-header");if(!h)return;
- const base=(location.pathname.includes("/landing/")||location.pathname.includes("/website-category/"))?"../":"";
- const recent=store.get("recentViews",[]);
- h.className="site-header";
- h.innerHTML=`<div class="bb-header-primary">
-   <div class="bb-header-inner bb-primary-inner">
-    <a class="brand" href="${base}index.html" aria-label="Beranda Bali Bagus Dev Studio"><span class="brand-mark">BB</span><span>BALI BAGUS<small>DEV STUDIO</small></span></a>
-    <div class="bb-primary-tools" aria-label="Menu utilitas">
-      <a href="${base}help.html" class="bb-tool"><i class="fa-solid fa-globe"></i><span>Bahasa</span></a>
-      <button type="button" class="bb-tool bb-tool-button" id="currencyToggle" aria-label="Mata uang"><i class="fa-solid fa-coins"></i><span>IDR</span></button>
-      <a href="${base}products.html" class="bb-tool"><i class="fa-solid fa-mobile-screen-button"></i><span>App</span></a>
-      <a href="${base}help.html" class="bb-tool"><i class="fa-regular fa-circle-question"></i><span>Help</span></a>
-      <a href="${base}compare.html" class="bb-tool"><i class="fa-regular fa-clock"></i><span>Recently viewed</span></a>
-      <a href="${base}account.html" class="bb-signup">Sign Up</a>
-      <a href="${base}account.html" class="bb-login">${isLogged()?"Account":"Log In"}</a>
+  const h=document.querySelector(".site-header");if(!h)return;
+  const base=(location.pathname.includes("/landing/")||location.pathname.includes("/website-category/"))?"../":"";
+  const recent=store.get("recentViews",[]);
+  h.className="site-header";
+  h.innerHTML=`<div class="bb-header-primary">
+    <div class="bb-header-inner bb-primary-inner">
+      <a class="brand" href="${base}index.html" aria-label="Beranda Bali Bagus Dev Studio"><span class="brand-mark">BB</span><span>BALI BAGUS<small>DEV STUDIO</small></span></a>
+      <div class="bb-primary-tools" aria-label="Menu utilitas">
+        <button type="button" class="bb-tool bb-tool-button" id="languageToggle" aria-expanded="false"><i class="fa-solid fa-globe"></i><span>Bahasa</span></button>
+        <button type="button" class="bb-tool bb-tool-button" id="currencyToggle" aria-expanded="false"><i class="fa-solid fa-coins"></i><span>IDR</span></button>
+        <a href="${base}products.html" class="bb-tool"><i class="fa-solid fa-mobile-screen-button"></i><span>App</span></a>
+        <a href="${base}help.html" class="bb-tool"><i class="fa-regular fa-circle-question"></i><span>Help</span></a>
+        <button type="button" class="bb-tool bb-tool-button" id="recentToggle" aria-expanded="false"><i class="fa-regular fa-clock"></i><span>Recently viewed</span></button>
+        <a href="${base}account.html" class="bb-signup">Sign Up</a>
+        <a href="${base}account.html" class="bb-login">${isLogged()?"Account":"Log In"}</a>
+      </div>
+      <button class="mobile-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">${icon("menu")}</button>
     </div>
-    <button class="mobile-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">${icon("menu")}</button>
-   </div>
   </div>
   <div class="bb-category-bar" id="categoryNavBar">
-   <div class="bb-header-inner bb-category-inner">
-    <nav aria-label="Kategori">
+    <div class="bb-header-inner bb-category-inner">
+      <nav aria-label="Kategori">
+        <a href="${base}website-collection.html">Website</a>
+        <a href="${base}products.html?q=landing">Landing Page</a>
+        <a href="${base}products.html?q=ecommerce">E-commerce</a>
+        <a href="${base}booking.html">Booking & Reservasi</a>
+        <a href="${base}services.html#application">Web App & Dashboard</a>
+        <a href="${base}services.html#seo">SEO & Growth</a>
+        <a href="${base}portfolio.html">Work & Preview</a>
+        <a class="bb-category-all" href="${base}website-collection.html">Lihat semua <i class="fa-solid fa-arrow-right"></i></a>
+      </nav>
+    </div>
+  </div>
+  <div class="studio-mobile-nav" id="mainNav" aria-hidden="true">
+    <div class="mobile-nav-head"><span>MENU</span><button type="button" id="mobileNavClose" aria-label="Tutup menu">×</button></div>
+    <div class="mobile-nav-section mobile-nav-main">
+      <span class="mobile-nav-label">UTAMA</span>
+      <a href="${base}services.html">Solutions</a>
+      <a href="${base}products.html">Products</a>
+      <a href="${base}website-collection.html">Industries / Websites</a>
+      <a href="${base}portfolio.html">Work</a>
+      <a href="${base}articles.html">Insights</a>
+      <a href="${base}about.html">About</a>
+      <a class="mobile-start" href="${base}booking.html">Start a Project <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="mobile-nav-section">
+      <span class="mobile-nav-label">HEADER 1</span>
+      <button type="button" class="mobile-nav-button" data-mobile-action="language"><i class="fa-solid fa-globe"></i> Bahasa</button>
+      <button type="button" class="mobile-nav-button" data-mobile-action="currency"><i class="fa-solid fa-coins"></i> Mata uang <small>IDR</small></button>
+      <a href="${base}products.html"><i class="fa-solid fa-mobile-screen-button"></i> App</a>
+      <a href="${base}help.html"><i class="fa-regular fa-circle-question"></i> Help</a>
+      <a href="${base}compare.html"><i class="fa-regular fa-clock"></i> Recently viewed</a>
+      <a href="${base}account.html"><i class="fa-regular fa-user"></i> Sign Up</a>
+      <a href="${base}account.html"><i class="fa-solid fa-arrow-right-to-bracket"></i> ${isLogged()?"Account":"Log In"}</a>
+    </div>
+    <div class="mobile-nav-section">
+      <span class="mobile-nav-label">KATEGORI</span>
       <a href="${base}website-collection.html">Website</a>
       <a href="${base}products.html?q=landing">Landing Page</a>
       <a href="${base}products.html?q=ecommerce">E-commerce</a>
@@ -696,45 +731,78 @@ function header(){
       <a href="${base}services.html#application">Web App & Dashboard</a>
       <a href="${base}services.html#seo">SEO & Growth</a>
       <a href="${base}portfolio.html">Work & Preview</a>
-      <a class="bb-category-all" href="${base}website-collection.html">Lihat semua <i class="fa-solid fa-arrow-right"></i></a>
-    </nav>
-   </div>
+    </div>
   </div>
-  <div class="studio-mobile-nav" id="mainNav">
-   <div class="mobile-nav-head"><span>MENU</span><button type="button" id="mobileNavClose" aria-label="Tutup menu">×</button></div>
-   <div class="mobile-nav-section">
-    <span class="mobile-nav-label">HEADER 1</span>
-    <a href="${base}help.html"><i class="fa-solid fa-globe"></i> Bahasa</a>
-    <a href="${base}help.html"><i class="fa-solid fa-coins"></i> Mata uang <small>IDR</small></a>
-    <a href="${base}products.html"><i class="fa-solid fa-mobile-screen-button"></i> App</a>
-    <a href="${base}help.html"><i class="fa-regular fa-circle-question"></i> Help</a>
-    <a href="${base}compare.html"><i class="fa-regular fa-clock"></i> Recently viewed</a>
-    <a href="${base}account.html"><i class="fa-regular fa-user"></i> Sign Up</a>
-    <a href="${base}account.html"><i class="fa-solid fa-arrow-right-to-bracket"></i> ${isLogged()?"Account":"Log In"}</a>
-   </div>
-   <div class="mobile-nav-section">
-    <span class="mobile-nav-label">KATEGORI</span>
-    <a href="${base}website-collection.html">Website</a>
-    <a href="${base}products.html?q=landing">Landing Page</a>
-    <a href="${base}products.html?q=ecommerce">E-commerce</a>
-    <a href="${base}booking.html">Booking & Reservasi</a>
-    <a href="${base}services.html#application">Web App & Dashboard</a>
-    <a href="${base}services.html#seo">SEO & Growth</a>
-    <a href="${base}portfolio.html">Work & Preview</a>
-    <a class="mobile-category-all" href="${base}website-collection.html">Lihat semua kategori <i class="fa-solid fa-arrow-right"></i></a>
-   </div>
-  </div>
+  <div class="header-popover utility-popover" id="languagePopover" hidden><div><b>Bahasa</b></div><div class="recent-list"><button type="button" data-lang="id">Bahasa Indonesia <small>Aktif</small></button><button type="button" data-lang="en">English <small>Segera tersedia</small></button></div></div>
+  <div class="header-popover utility-popover" id="currencyPopover" hidden><div><b>Mata uang</b></div><div class="recent-list"><button type="button" data-currency="IDR">IDR — Rupiah <small>Aktif</small></button><button type="button" data-currency="USD">USD — US Dollar <small>Segera tersedia</small></button></div></div>
   <div class="header-popover recent-popover" id="headerRecent" hidden><div><b>Recently viewed</b><a href="${base}compare.html">Lihat semua</a></div><div class="recent-list">${recent.length?recent.slice(-5).reverse().map(x=>'<a href="'+base+esc(x.url||"products.html")+'"><span>'+esc(x.name||"Produk")+'</span><small>'+esc(x.type||"Discovery")+'</small></a>').join(""):'<p>Belum ada item yang dilihat.</p>'}</div></div>`;
- updateCount();
- const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav"),close=document.getElementById("mobileNavClose");
- const setNav=(open)=>{nav?.classList.toggle("open",open);toggle?.setAttribute("aria-expanded",String(open));toggle?.setAttribute("aria-label",open?"Tutup menu":"Buka menu");if(toggle)toggle.innerHTML=icon(open?"close":"menu");document.body.classList.toggle("nav-open",open);};
- toggle?.addEventListener("click",()=>setNav(!nav?.classList.contains("open")));
- close?.addEventListener("click",()=>setNav(false));
- nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setNav(false)));
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav?.classList.contains("open"))setNav(false);});
- const syncHeader=()=>h.classList.toggle("is-scrolled",window.scrollY>8);
- syncHeader();
- window.addEventListener("scroll",syncHeader,{passive:true});
+  updateCount();
+
+  const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav"),close=document.getElementById("mobileNavClose");
+  const setNav=(open)=>{
+    nav?.classList.toggle("open",open);
+    nav?.setAttribute("aria-hidden",String(!open));
+    toggle?.setAttribute("aria-expanded",String(open));
+    toggle?.setAttribute("aria-label",open?"Tutup menu":"Buka menu");
+    if(toggle)toggle.innerHTML=icon(open?"close":"menu");
+    document.body.classList.toggle("nav-open",open);
+  };
+  toggle?.addEventListener("click",()=>setNav(!nav?.classList.contains("open")));
+  close?.addEventListener("click",()=>setNav(false));
+  nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setNav(false)));
+  nav?.querySelectorAll("[data-mobile-action]").forEach(b=>b.addEventListener("click",()=>{
+    setNav(false);
+    openPopover(b.dataset.mobileAction);
+  }));
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){
+      if(nav?.classList.contains("open"))setNav(false);
+      closePopovers();
+    }
+  });
+
+  const languageToggle=document.getElementById("languageToggle");
+  const currencyToggle=document.getElementById("currencyToggle");
+  const recentToggle=document.getElementById("recentToggle");
+  const languagePopover=document.getElementById("languagePopover");
+  const currencyPopover=document.getElementById("currencyPopover");
+  const recentPopover=document.getElementById("headerRecent");
+  const popovers=[languagePopover,currencyPopover,recentPopover];
+  const closePopovers=()=>popovers.forEach(p=>{if(p)p.hidden=true});
+  const openPopover=(type)=>{
+    const p=type==="language"?languagePopover:type==="currency"?currencyPopover:recentPopover;
+    if(!p)return;
+    const willOpen=p.hidden;closePopovers();p.hidden=!willOpen;
+    if(willOpen){
+      const t=type==="language"?languageToggle:type==="currency"?currencyToggle:recentToggle;
+      t?.setAttribute("aria-expanded","true");
+    }
+    [languageToggle,currencyToggle,recentToggle].forEach(t=>t?.setAttribute("aria-expanded","false"));
+    if(willOpen){
+      const t=type==="language"?languageToggle:type==="currency"?currencyToggle:recentToggle;
+      t?.setAttribute("aria-expanded","true");
+    }
+  };
+  languageToggle?.addEventListener("click",()=>openPopover("language"));
+  currencyToggle?.addEventListener("click",()=>openPopover("currency"));
+  recentToggle?.addEventListener("click",()=>openPopover("recent"));
+  languagePopover?.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.lang==="id")showToast("Bahasa Indonesia aktif.");
+    else showToast("English akan tersedia pada versi bilingual.");
+    closePopovers();
+  }));
+  currencyPopover?.querySelectorAll("[data-currency]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.currency==="IDR")showToast("Mata uang IDR aktif.");
+    else showToast("Konversi USD akan tersedia setelah currency system diaktifkan.");
+    closePopovers();
+  }));
+  document.addEventListener("click",e=>{
+    if(!e.target.closest(".site-header"))closePopovers();
+  });
+
+  const syncHeader=()=>h.classList.toggle("is-scrolled",window.scrollY>8);
+  syncHeader();
+  window.addEventListener("scroll",syncHeader,{passive:true});
 }
 function setupCheckoutGuard(){
  const link=$("#checkoutLink");if(!link)return;
