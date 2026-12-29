@@ -41,4 +41,7 @@ This checklist is the working quality gate for Bali Bagus Dev Studio. Update it 
 - [x] Shared footer redesigned and generic social placeholders removed.
 - [x] README and master project document updated.
 - [x] JavaScript syntax check passed.
-- [ ] Published deployment and rendered-browser checks remain unverified.
+- [x] Homepage has one H1, four deliverable cards, and no unresolved local links.
+- [x] CSS brace balance verified.
+- [x] Shared footer has three navigation groups and no obsolete credit line.
+- [ ] Published deployment and rendered-browser checks remain unverified (no push workflow run was returned; live Pages could not be reached from this environment).
