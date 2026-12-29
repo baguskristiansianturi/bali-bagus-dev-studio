@@ -341,3 +341,32 @@ The frontend now exposes these event names where the relevant interaction exists
 - [IMPLEMENTED] `assets/js/app.js` was re-fetched after the analytics changes and successfully compiled with JavaScript `Function` syntax validation.
 - [IMPLEMENTED] Hero CTA, Need Finder, package, template, demo, consultation, service, WhatsApp, product-view, booking, cart and checkout event seams are present where the corresponding interaction exists.
 - [BLOCKED] `purchase` remains intentionally un-emitted because checkout is still a localStorage/demo prototype; no production transaction is claimed.
+
+
+## 21. Visual refinement checkpoint — 2026-12-29
+
+### User-reported issues
+- Overall composition and spacing felt disproportionate.
+- Homepage content did not communicate enough tangible outcomes.
+- Shared footer looked cluttered and poorly organized.
+- Font sizes and heading hierarchy were inconsistent.
+
+### Implemented in this pass
+- Increased the shared maximum content width from 1120px to 1200px and made page gutters fluid across viewport sizes.
+- Added a homepage typography scale for H1, H2, H3 and body copy, with a mobile-specific adjustment.
+- Added a four-part deliverables section: strategy, design, implementation, and next-step readiness.
+- Rebuilt the shared footer into a brand/contact block and three clearly named navigation groups.
+- Removed generic social-network placeholders and the unnecessary “credit by bagus dev” footer text.
+- Preserved existing page destinations, shared footer rendering, vanilla architecture, and the black/white/soft-grey visual direction.
+
+### Files changed
+- index.html
+- assets/css/style.css
+- assets/js/app.js
+- README.md
+- BALIBAGUS_DEV_MASTER_PROJECT_V2.2.md
+
+### Verification status
+- Source-level checks: pending after commit.
+- GitHub Pages deployment: pending.
+- Real-browser visual review at 320, 360, 390, 768, 1024, and 1440 CSS px: pending; do not mark complete without rendered-browser evidence.
