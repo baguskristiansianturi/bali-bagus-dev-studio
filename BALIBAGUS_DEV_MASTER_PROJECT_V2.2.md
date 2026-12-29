@@ -370,3 +370,17 @@ The frontend now exposes these event names where the relevant interaction exists
 - Source-level checks: pending after commit.
 - GitHub Pages deployment: pending.
 - Real-browser visual review at 320, 360, 390, 768, 1024, and 1440 CSS px: pending; do not mark complete without rendered-browser evidence.
+
+
+### Verification update — 2026-12-29
+- [x] Homepage contains exactly one H1.
+- [x] Deliverables section exists with four complete content cards.
+- [x] Shared footer contains three purposeful navigation groups.
+- [x] Removed the old “credit by bagus dev” footer line and generic social placeholders.
+- [x] Shared JavaScript passes a syntax compilation check.
+- [x] CSS opening and closing brace counts are balanced.
+- [x] All local links and assets referenced by the homepage resolve to tracked repository paths.
+- [x] Changes are present on `main`; latest commit: `53347f87659891b9125527ca408b5659d6ce75cb`.
+- [ ] No GitHub Actions push workflow run was returned for this commit.
+- [ ] GitHub Pages live deployment could not be independently reached/verified from the current tool environment.
+- [ ] Rendered visual inspection at 320/360/390/768/1024/1440 CSS px remains pending; source checks are not a substitute for browser QA.
