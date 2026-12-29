@@ -75,21 +75,23 @@ function footer(){
   <div class="footer-main">
    <div class="footer-brand">
     <a class="footer-logo" href="${base}index.html" aria-label="Bali Bagus Dev Studio home"><span class="brand-mark">BB</span><span>BALI BAGUS<small>DEV STUDIO</small></span></a>
-    <p>Digital products and services built around real business needs — from launch to growth.</p>
-    <div class="footer-socials" aria-label="Social media Bali Bagus Dev Studio">
-     <a class="footer-social footer-whatsapp" href="https://wa.me/628218187917" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
-     <a class="footer-social" href="https://www.instagram.com/bbstudio/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i><span>Instagram</span></a>
-     <a class="footer-social" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
-     <a class="footer-social" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span></a>
-     <a class="footer-social" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i><span>YouTube</span></a>
-     <a class="footer-social" href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i><span>TikTok</span></a>
+    <p>Strategi, desain, dan teknologi untuk membantu bisnis membangun pengalaman digital yang jelas dan siap berkembang.</p>
+    <div class="footer-contact-links">
+     <a href="https://wa.me/628218187917" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M8.5 8.5c.5 2.7 2.2 4.5 5 5"/></svg>WhatsApp</a>
+     <a href="https://www.instagram.com/bbstudio/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Instagram</a>
     </div>
    </div>
-   <div class="footer-nav-group"><b>EXPLORE</b><a href="${base}services.html">Solutions</a><a href="${base}products.html">Products</a><a href="${base}website-collection.html">Websites</a><a href="${base}portfolio.html">Work</a></div>
-   <div class="footer-nav-group"><b>STUDIO</b><a href="${base}about.html">About</a><a href="${base}articles.html">Insights</a><a href="${base}booking.html">Start a project</a><a href="${base}contact.html">Contact</a></div>
-   <div class="footer-nav-group"><b>SUPPORT</b><a href="${base}help.html">Help Center</a><a href="${base}faq.html">FAQ</a><a href="${base}cart.html">Cart</a><a href="${base}account.html">${isLogged()?"Account":"Sign in"}</a></div>
+   <nav class="footer-nav-group" aria-label="Jelajahi">
+    <b>JELAJAHI</b><a href="${base}website-collection.html">Koleksi Website</a><a href="${base}portfolio.html">Portfolio & Demo</a><a href="${base}articles.html">Artikel & Insight</a><a href="${base}about.html">Tentang Studio</a>
+   </nav>
+   <nav class="footer-nav-group" aria-label="Layanan dan produk">
+    <b>LAYANAN & PRODUK</b><a href="${base}services.html">Solusi Digital</a><a href="${base}website-packages.html">Paket Website</a><a href="${base}products.html">Produk Digital</a><a href="${base}booking.html">Konsultasi Proyek</a>
+   </nav>
+   <nav class="footer-nav-group" aria-label="Bantuan">
+    <b>BANTUAN</b><a href="${base}help.html">Pusat Bantuan</a><a href="${base}faq.html">Pertanyaan Umum</a><a href="${base}contact.html">Hubungi Kami</a><a href="${base}account.html">${isLogged()?"Akun Saya":"Masuk / Daftar"}</a>
+   </nav>
   </div>
-  <div class="footer-bottom"><span>© 2026 Bali Bagus Dev Studio</span><span>Design · Technology · Growth</span><span>credit by bagus dev</span></div>
+  <div class="footer-bottom"><span>© 2026 Bali Bagus Dev Studio. Hak cipta dilindungi.</span><span>Bali, Indonesia <i aria-hidden="true">·</i> Design, Technology & Growth</span></div>
  </div>`;
 }
 const FAQ_DATA=[
